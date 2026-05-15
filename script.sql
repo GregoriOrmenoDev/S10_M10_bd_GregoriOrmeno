@@ -1,33 +1,21 @@
-CREATE DATABASE EduSmartDB;
-GO
+USE NexusGamesDB;
 
-USE EduSmartDB;
-GO
-
-CREATE TABLE Courses (
-    Id INT PRIMARY KEY IDENTITY(1,1),
-    Title VARCHAR(100),
-    Description VARCHAR(255),
-    Price DECIMAL(10,2)
-);
-CREATE TABLE Enrollments (
-    Id INT PRIMARY KEY IDENTITY(1,1),
-    Name VARCHAR(100),
-    Course VARCHAR(100),
-    Date DATE
+CREATE TABLE games (
+    id INT AUTO_INCREMENT PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    genre VARCHAR(50) NOT NULL,
+    price DECIMAL(10,2) NOT NULL,
+    platform VARCHAR(50) NOT NULL
 );
 
-INSERT INTO Courses (Title, Description, Price)
-VALUES 
-('Angular Básico	', 'Aprende desde cero', 100),
-('SQL Server', 'Base de datos profesional', 120);
+INSERT INTO games (name, genre, price, platform) VALUES
+('Elden Ring', 'RPG', 199.90, 'PC / PS5'),
+('FIFA 25', 'Deportes', 149.90, 'PS5 / Xbox'),
+('Call of Duty', 'Acción', 179.90, 'PC / PS5'),
+('Minecraft', 'Sandbox', 89.90, 'PC / Móvil'),
+('God of War', 'Aventura', 159.90, 'PS5 / PC');
 
-INSERT INTO Enrollments (Name, Course, Date)
-VALUES
-('Ana Torres', 'Angular Básico', '2026-04-01'),
-('Luis Pérez', 'SQL Server', '2026-04-05');
 
-SELECT * FROM Courses;
 SELECT * FROM Enrollments;
 
 
